@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com https://yt3.googleusercontent.com https://*.ggpht.com https://*.googleusercontent.com; media-src 'self' blob:; connect-src 'self' https://lrclib.net https://api.lyrics.ovh https://api.synclrc.dev https://www.googleapis.com https://ctktkyxuzkrsigwoswoc.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="preconnect" href="https://www.youtube.com" crossorigin>
   <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
@@ -31,7 +32,7 @@
             <p class="brand-subtitle">YouTube & Local Media · Synced Lyrics</p>
           </div>
         </div>
-        <button id="addSongBtn" class="icon-btn" type="button" title="曲を追加">＋</button>
+        <button id="addSongBtn" class="icon-btn" type="button" title="曲を追加" aria-label="曲を追加">＋</button>
       </div>
 
       <div class="sidebar-scroll" aria-label="ライブラリと分類">
@@ -54,7 +55,7 @@
 
       <div class="playlist-head">
         <span>プレイリスト</span>
-        <button id="managePlaylistsBtn" class="mini-icon" type="button" title="プレイリスト管理">＋</button>
+        <button id="managePlaylistsBtn" class="mini-icon" type="button" title="プレイリスト管理" aria-label="プレイリスト管理">＋</button>
       </div>
       <div id="playlistNav" class="playlist-nav"></div>
 
@@ -162,9 +163,9 @@
           </div>
 
           <div class="transport-card">
-            <button id="prevBtn" class="transport-btn" type="button" title="前の曲">⏮</button>
-            <button id="restartBtn" class="transport-btn main-control" type="button" title="曲開始位置へ">↶</button>
-            <button id="nextBtn" class="transport-btn" type="button" title="次の曲">⏭</button>
+            <button id="prevBtn" class="transport-btn" type="button" title="前の曲" aria-label="前の曲">⏮</button>
+            <button id="restartBtn" class="transport-btn main-control" type="button" title="曲開始位置へ" aria-label="曲開始位置へ">↶</button>
+            <button id="nextBtn" class="transport-btn" type="button" title="次の曲" aria-label="次の曲">⏭</button>
             <button id="shuffleBtn" class="mode-btn" type="button">シャッフル OFF</button>
             <button id="repeatBtn" class="mode-btn" type="button">リピート OFF</button>
           </div>
@@ -214,7 +215,7 @@
         <section class="lyrics-panel">
           <div class="lyrics-head">
             <div><p class="eyebrow">LYRICS</p><h3>歌詞</h3></div>
-            <div class="lyrics-tools"><button id="lyricsHelpBtn" class="chip help-chip help-icon-btn" data-help-topic="lyrics" type="button" title="歌詞ヘルプ" aria-label="歌詞ヘルプ">?</button><button id="fullscreenLyricsBtn" class="chip" type="button">大きく表示</button><button id="toggleAutoScrollBtn" class="chip active" type="button" title="手動スクロール中は8秒間自動追従を一時停止します">自動スクロール ON</button><button id="fontSizeDownBtn" class="chip" type="button" title="歌詞を小さく">A−</button><button id="fontSizeUpBtn" class="chip" type="button" title="歌詞を大きく">A＋</button><button id="miniPlayerBtn" class="chip" type="button" title="ミニプレーヤー">ミニ ▣</button></div>
+            <div class="lyrics-tools"><button id="lyricsHelpBtn" class="chip help-chip help-icon-btn" data-help-topic="lyrics" type="button" title="歌詞ヘルプ" aria-label="歌詞ヘルプ">?</button><button id="fullscreenLyricsBtn" class="chip" type="button">大きく表示</button><button id="toggleAutoScrollBtn" class="chip active" type="button" title="手動スクロール中は8秒間自動追従を一時停止します" aria-label="手動スクロール中は8秒間自動追従を一時停止します">自動スクロール ON</button><button id="fontSizeDownBtn" class="chip" type="button" title="歌詞を小さく" aria-label="歌詞を小さく">A−</button><button id="fontSizeUpBtn" class="chip" type="button" title="歌詞を大きく" aria-label="歌詞を大きく">A＋</button><button id="miniPlayerBtn" class="chip" type="button" title="ミニプレーヤー" aria-label="ミニプレーヤー">ミニ ▣</button></div>
           </div>
           <div id="lyricsView" class="lyrics-view empty"><div class="empty-copy"><strong>歌詞はまだありません</strong><span>曲情報から自動検索または手動入力できます。</span></div></div>
         </section>
@@ -512,7 +513,7 @@
         <button id="syncPlayPauseBtn" class="primary-soft sync-play-btn" type="button">再生</button>
         <button id="syncForward1Btn" class="ghost-btn" type="button">＋1秒</button>
         <button id="syncForward5Btn" class="ghost-btn" type="button">＋5秒</button>
-        <button id="syncAddInterludeBtn" class="interlude-add-btn" type="button" title="動画の現在位置に ♪ を追加">♪ 間奏を追加</button>
+        <button id="syncAddInterludeBtn" class="interlude-add-btn" type="button" title="動画の現在位置に ♪ を追加" aria-label="動画の現在位置に ♪ を追加">♪ 間奏を追加</button>
         <button id="syncUndoBtn" class="ghost-btn" type="button" disabled>直前の変更を戻す</button>
       </div>
       <div class="sync-nudge-row">
@@ -597,9 +598,9 @@
 
     <div class="bottom-center">
       <div class="visualizer-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="bottom-controls">
-        <button id="bottomPrevBtn" type="button" title="前の曲">⏮</button>
-        <button id="bottomPlayBtn" class="bottom-play" type="button" title="再生 / 一時停止">▶</button>
-        <button id="bottomNextBtn" type="button" title="次の曲">⏭</button>
+        <button id="bottomPrevBtn" type="button" title="前の曲" aria-label="前の曲">⏮</button>
+        <button id="bottomPlayBtn" class="bottom-play" type="button" title="再生 / 一時停止" aria-label="再生 / 一時停止">▶</button>
+        <button id="bottomNextBtn" type="button" title="次の曲" aria-label="次の曲">⏭</button>
       </div>
       <div class="bottom-progress">
         <span id="bottomCurrentTime">0:00</span>

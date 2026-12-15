@@ -48,7 +48,7 @@ LyricTubeは `MEDIA + TOOL` として、**Library → Player → Lyrics** の作
 - Recovery: Cloud Sync送信中も送信内容をローカルに保管。再ログイン時には未同期の差分をクラウド取得結果に重ねて表示する。複数端末で同じ曲の同時編集はまだ自動競合解決しない
 - Password reset: 本番Supabase migrationを適用済み。パスワード変更後は対象アカウントの全セッションが失効し、変更した本人は再ログインする
 
-Visual compositionは `workspace.css`、Sidebarの構造は `sidebar.css`、Theme Colorの正本は `theme.css` です。生成した音波アートを基にした軽量なSVG素材 `assets/lyrictube-wave-v2.svg` と `visual-art-v3.css` が、曲探索・再生ヘッダー・歌詞・サイドバーの装飾を担当します。既存5テーマの色トークンと再生機能は維持します。Legacy CSSにTheme指定が残っていても、現行UIの配色判断は `theme.css` のTokenを基準にします。
+Visual compositionは `workspace.css`、Sidebarの構造は `sidebar.css`、Theme Colorの正本は `theme.css` です。生成した音波アートを基にした軽量なSVG素材 `assets/lyrictube-wave-v2.svg` と `visual-art-v3.css` が、曲探索・再生ヘッダー・歌詞・サイドバーの装飾を担当します。既存6テーマの色トークンと再生機能は維持します。Legacy CSSにTheme指定が残っていても、現行UIの配色判断は `theme.css` のTokenを基準にします。
 
 現在の見た目はユーザー確認済みのVisual Referenceとして [`docs/VISUAL_BASELINE.md`](docs/VISUAL_BASELINE.md) に固定しています。今後のUI変更では、明確な改善理由がない限りこのHierarchy / Density / Theme consistencyを悪化させません。
 
@@ -192,7 +192,7 @@ GitHub Actions `Validate LyricTube` で以下を確認します。
 - Base64画像のHTML再埋め込み
 - Python保守ツールの構文
 
-Visual regression guardではMedia Workspace構造に加え、5テーマが共通Token体系を持ち、SidebarがDark固定へ戻らないことも確認します。Fair ShuffleはPure logic testとRuntime integration guardで、未再生優先と旧完全ランダム方式の再混入を確認します。
+Visual regression guardではMedia Workspace構造に加え、6テーマが共通Token体系を持ち、SidebarがDark固定へ戻らないことも確認します。Fair ShuffleはPure logic testとRuntime integration guardで、未再生優先と旧完全ランダム方式の再混入を確認します。
 
 ### web-project-guide 定期監査
 
