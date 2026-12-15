@@ -173,9 +173,24 @@ function loadLibrary(){
   }
   library=defaultLibrary();
 }
-function persistLibrary(){localStorage.setItem(STORAGE_KEY,JSON.stringify(library))}
+let lastPersistFailureNoticeAt=0;
+function persistLibrary(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(library));
+    return true;
+  }catch(error){
+    console.error("[LyricTube] library save failed",error);
+    const now=Date.now();
+    if(now-lastPersistFailureNoticeAt>30000){
+      lastPersistFailureNoticeAt=now;
+      showToast("保存できませんでした。ブラウザの保存容量がいっぱいの可能性があります。エクスポートでバックアップを取ってください。",8000);
+    }
+    return false;
+  }
+}
 
-function showToast(message){
+
+function showToast(message,duration=2400){
   const openDialogs=[...document.querySelectorAll("dialog[open]")];
   const topDialog=openDialogs.at(-1);
   if(topDialog){
@@ -184,13 +199,13 @@ function showToast(message){
     local.className="dialog-toast";
     local.textContent=message;
     topDialog.appendChild(local);
-    setTimeout(()=>local.remove(),2400);
+    setTimeout(()=>local.remove(),duration);
     return;
   }
   els.toast.textContent=message;
   els.toast.classList.add("show");
   clearTimeout(showToast.t);
-  showToast.t=setTimeout(()=>els.toast.classList.remove("show"),2400);
+  showToast.t=setTimeout(()=>els.toast.classList.remove("show"),duration);
 }
 function getSong(){return library.songs.find(s=>s.id===selectedSongId)||null}
 function getVersion(song=getSong()){if(!song)return null;return song.versions.find(v=>v.id===selectedVersionId)||song.versions[0]||null}
